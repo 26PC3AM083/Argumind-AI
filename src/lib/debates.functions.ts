@@ -123,9 +123,9 @@ export const evaluateDebate = createServerFn({ method: "POST" })
     const transcript = (messages ?? []).map(m => `${m.role.toUpperCase()}: ${m.content}`).join("\n\n");
 
     const gateway = createLovableAiGatewayProvider(key);
-    const { experimental_output: output } = await generateText({
+    const { output } = await generateText({
       model: gateway("google/gemini-3-flash-preview"),
-      experimental_output: Output.object({ schema: EvalSchema }),
+      output: Output.object({ schema: EvalSchema }),
       system: "You are a panel of three impartial debate judges plus a cognitive coach. Evaluate ONLY the USER's performance, not the AI opponent's. Be honest, specific, and constructive.",
       prompt: `Topic: ${debate.topic}\nDifficulty: ${debate.difficulty}\nPersonality (opponent): ${debate.personality}\n\nTranscript:\n${transcript}\n\nReturn structured evaluation.`,
     });

@@ -58,7 +58,7 @@ export const Route = createFileRoute("/api/debate-chat")({
             difficulty: debate.difficulty,
             personality: debate.personality,
           }),
-          messages: convertToModelMessages(messages),
+          messages: await convertToModelMessages(messages),
           onFinish: async ({ text }) => {
             if (text?.trim()) {
               await supabase.from("debate_messages").insert({
