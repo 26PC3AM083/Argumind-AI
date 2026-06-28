@@ -14,7 +14,10 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiDebateChatRouteImport } from './routes/api/debate-chat'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDebateIndexRouteImport } from './routes/_authenticated/debate.index'
+import { Route as AuthenticatedDebateDebateIdRouteImport } from './routes/_authenticated/debate.$debateId'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -40,25 +43,48 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDebateIndexRoute =
+  AuthenticatedDebateIndexRouteImport.update({
+    id: '/debate/',
+    path: '/debate/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDebateDebateIdRoute =
+  AuthenticatedDebateDebateIdRouteImport.update({
+    id: '/debate/$debateId',
+    path: '/debate/$debateId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/debate/': typeof AuthenticatedDebateIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/debate': typeof AuthenticatedDebateIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -66,22 +92,44 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/_authenticated/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/_authenticated/debate/': typeof AuthenticatedDebateIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/dashboard' | '/onboarding' | '/api/debate-chat'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/history'
+    | '/onboarding'
+    | '/api/debate-chat'
+    | '/debate/$debateId'
+    | '/debate/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/dashboard' | '/onboarding' | '/api/debate-chat'
+  to:
+    | '/'
+    | '/auth'
+    | '/dashboard'
+    | '/history'
+    | '/onboarding'
+    | '/api/debate-chat'
+    | '/debate/$debateId'
+    | '/debate'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/dashboard'
+    | '/_authenticated/history'
     | '/_authenticated/onboarding'
     | '/api/debate-chat'
+    | '/_authenticated/debate/$debateId'
+    | '/_authenticated/debate/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,6 +176,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/history': {
+      id: '/_authenticated/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -135,17 +190,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/debate/': {
+      id: '/_authenticated/debate/'
+      path: '/debate'
+      fullPath: '/debate/'
+      preLoaderRoute: typeof AuthenticatedDebateIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/debate/$debateId': {
+      id: '/_authenticated/debate/$debateId'
+      path: '/debate/$debateId'
+      fullPath: '/debate/$debateId'
+      preLoaderRoute: typeof AuthenticatedDebateDebateIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedDebateDebateIdRoute: typeof AuthenticatedDebateDebateIdRoute
+  AuthenticatedDebateIndexRoute: typeof AuthenticatedDebateIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedDebateDebateIdRoute: AuthenticatedDebateDebateIdRoute,
+  AuthenticatedDebateIndexRoute: AuthenticatedDebateIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
