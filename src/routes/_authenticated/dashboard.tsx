@@ -222,8 +222,8 @@ function Dashboard() {
                   Start with a 5-minute warm-up debate on a topic you care about. Small reps compound fast.
                 </p>
               </div>
-              <Button className="mt-4 w-full rounded-full gradient-primary text-primary-foreground shadow-glow">
-                Try it now
+              <Button asChild className="mt-4 w-full rounded-full gradient-primary text-primary-foreground shadow-glow">
+                <Link to="/debate">Start a debate</Link>
               </Button>
             </motion.div>
           </section>
@@ -238,7 +238,7 @@ function Dashboard() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-lg font-bold">Recent activity</h3>
-                <Link to="/" className="text-xs font-medium text-primary hover:underline">
+                <Link to="/history" className="text-xs font-medium text-primary hover:underline">
                   See all
                 </Link>
               </div>
