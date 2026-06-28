@@ -257,8 +257,8 @@ function Dashboard() {
                   <p className="mt-1 max-w-sm text-sm text-muted-foreground">
                     Your debates, interviews and speaking sessions will appear here as you train.
                   </p>
-                  <Button className="mt-5 rounded-full gradient-primary text-primary-foreground shadow-glow">
-                    Start your first session
+                  <Button asChild className="mt-5 rounded-full gradient-primary text-primary-foreground shadow-glow">
+                    <Link to="/debate">Start your first session</Link>
                   </Button>
                 </div>
               )}
