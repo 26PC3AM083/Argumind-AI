@@ -14,6 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
+      debate_messages: {
+        Row: {
+          content: string
+          created_at: string
+          debate_id: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          debate_id: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          debate_id?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "debate_messages_debate_id_fkey"
+            columns: ["debate_id"]
+            isOneToOne: false
+            referencedRelation: "debates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      debates: {
+        Row: {
+          accuracy_score: number | null
+          category: string
+          communication_score: number | null
+          created_at: string
+          difficulty: string
+          evaluation: Json | null
+          id: string
+          logic_score: number | null
+          overall_score: number | null
+          personality: string
+          status: string
+          topic: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accuracy_score?: number | null
+          category: string
+          communication_score?: number | null
+          created_at?: string
+          difficulty: string
+          evaluation?: Json | null
+          id?: string
+          logic_score?: number | null
+          overall_score?: number | null
+          personality: string
+          status?: string
+          topic: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accuracy_score?: number | null
+          category?: string
+          communication_score?: number | null
+          created_at?: string
+          difficulty?: string
+          evaluation?: Json | null
+          id?: string
+          logic_score?: number | null
+          overall_score?: number | null
+          personality?: string
+          status?: string
+          topic?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       practice_sessions: {
         Row: {
           created_at: string
