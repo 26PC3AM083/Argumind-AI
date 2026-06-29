@@ -22,18 +22,19 @@ function Challenges() {
   const { data, isLoading, refetch } = useQuery({ queryKey: ["today-challenge"], queryFn: () => getFn() });
 
   async function takeOn() {
-    if (!data?.challenge) return;
+    const ch = data?.challenge;
+    if (!ch) return;
     try {
       const { id } = await createFn({
         data: {
-          topic: data.challenge.topic,
-          category: data.challenge.category,
+          topic: ch.topic,
+          category: ch.category,
           difficulty: "intermediate",
           personality: "professor",
           mode: "practice",
         },
       });
-      await completeFn({ data: { challengeId: data.challenge.id } });
+      await completeFn({ data: { challengeId: ch.id } });
       toast.success("+50 XP for taking on today's challenge");
       await refetch();
       navigate({ to: "/debate/$debateId", params: { debateId: id } });

@@ -28,11 +28,14 @@ function InterviewChat() {
   const [token, setToken] = useState<string | null>(null);
   useEffect(() => { supabase.auth.getSession().then(({ data: s }) => setToken(s.session?.access_token ?? null)); }, []);
 
-  const initial: UIMessage[] = (Array.isArray(data?.transcript) ? data!.transcript : []).map((m: { role: string; content: string }, i: number) => ({
-    id: `${i}-${m.role}`,
-    role: m.role as "user" | "assistant",
-    parts: [{ type: "text", text: m.content }],
-  }));
+  const rawTranscript = (Array.isArray(data?.transcript) ? data!.transcript : []) as Array<{ role: string; content: string } | null>;
+  const initial: UIMessage[] = rawTranscript
+    .filter((m): m is { role: string; content: string } => !!m && typeof m === "object" && "role" in m && "content" in m)
+    .map((m, i) => ({
+      id: `${i}-${m.role}`,
+      role: m.role as "user" | "assistant",
+      parts: [{ type: "text", text: m.content }],
+    }));
 
   const transport = token ? new DefaultChatTransport({
     api: "/api/interview-chat",
