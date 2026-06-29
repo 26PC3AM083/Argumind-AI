@@ -45,7 +45,7 @@ function Challenges() {
     <AppShell>
       <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass-strong rounded-3xl p-6 shadow-soft sm:p-8">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary"><Flame className="h-4 w-4" /> Today's Challenge</div>
-        {isLoading || !data ? (
+        {isLoading || !data || !data.challenge ? (
           <div className="mt-4 h-24 animate-pulse rounded-2xl bg-muted/60" />
         ) : (
           <>
