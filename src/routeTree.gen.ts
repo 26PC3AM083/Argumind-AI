@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiInterviewChatRouteImport } from './routes/api/interview-chat'
 import { Route as ApiDebateChatRouteImport } from './routes/api/debate-chat'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
@@ -31,6 +32,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInterviewChatRoute = ApiInterviewChatRouteImport.update({
+  id: '/api/interview-chat',
+  path: '/api/interview-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDebateChatRoute = ApiDebateChatRouteImport.update({
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
   '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
   '/debate/': typeof AuthenticatedDebateIndexRoute
 }
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
   '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
   '/debate': typeof AuthenticatedDebateIndexRoute
 }
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
   '/_authenticated/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
   '/_authenticated/debate/': typeof AuthenticatedDebateIndexRoute
 }
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/onboarding'
     | '/api/debate-chat'
+    | '/api/interview-chat'
     | '/debate/$debateId'
     | '/debate/'
   fileRoutesByTo: FileRoutesByTo
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/onboarding'
     | '/api/debate-chat'
+    | '/api/interview-chat'
     | '/debate/$debateId'
     | '/debate'
   id:
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/_authenticated/history'
     | '/_authenticated/onboarding'
     | '/api/debate-chat'
+    | '/api/interview-chat'
     | '/_authenticated/debate/$debateId'
     | '/_authenticated/debate/'
   fileRoutesById: FileRoutesById
@@ -137,6 +149,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ApiDebateChatRoute: typeof ApiDebateChatRoute
+  ApiInterviewChatRoute: typeof ApiInterviewChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -160,6 +173,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/interview-chat': {
+      id: '/api/interview-chat'
+      path: '/api/interview-chat'
+      fullPath: '/api/interview-chat'
+      preLoaderRoute: typeof ApiInterviewChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/debate-chat': {
@@ -231,6 +251,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ApiDebateChatRoute: ApiDebateChatRoute,
+  ApiInterviewChatRoute: ApiInterviewChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
