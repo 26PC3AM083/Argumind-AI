@@ -520,6 +520,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      award_self_xp: {
+        Args: { _amount: number; _meta?: Json; _source: string }
+        Returns: {
+          new_level: number
+          new_xp: number
+          streak_current: number
+        }[]
+      }
       award_xp: {
         Args: {
           _amount: number
