@@ -7,8 +7,8 @@ export const ARENA_RANKS = [
 ] as const;
 export type ArenaRankId = (typeof ARENA_RANKS)[number]["id"];
 
-export function rankFromPoints(points: number) {
-  let current = ARENA_RANKS[0];
+export function rankFromPoints(points: number): (typeof ARENA_RANKS)[number] {
+  let current: (typeof ARENA_RANKS)[number] = ARENA_RANKS[0];
   for (const r of ARENA_RANKS) if (points >= r.min) current = r;
   return current;
 }

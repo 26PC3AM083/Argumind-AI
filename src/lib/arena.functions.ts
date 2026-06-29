@@ -96,22 +96,22 @@ export const recordArenaResult = createServerFn({ method: "POST" })
     const delta = data.won ? 25 : -10;
     const newPoints = Math.max(0, arena.rank_points + delta);
     const newRank = rankFromPoints(newPoints).id;
-    const update: Record<string, unknown> = {
+    const survivalBest =
+      data.mode === "survival" && data.round && data.won
+        ? Math.max(arena.survival_best ?? 0, data.round)
+        : arena.survival_best;
+    const prog =
+      data.mode === "tournament"
+        ? { ...((arena.tournament_progress as Record<string, unknown>) ?? {}), lastRound: data.round ?? 1, lastWon: data.won }
+        : arena.tournament_progress;
+    await context.supabase.from("arena_stats").update({
       rank_points: newPoints,
       current_rank: newRank,
       wins: arena.wins + (data.won ? 1 : 0),
       losses: arena.losses + (data.won ? 0 : 1),
+      survival_best: survivalBest,
+      tournament_progress: prog,
       updated_at: new Date().toISOString(),
-    };
-    if (data.mode === "survival" && data.round && data.won) {
-      update.survival_best = Math.max(arena.survival_best ?? 0, data.round);
-    }
-    if (data.mode === "tournament") {
-      const prog = (arena.tournament_progress as Record<string, unknown>) ?? {};
-      prog["lastRound"] = data.round ?? 1;
-      prog["lastWon"] = data.won;
-      update.tournament_progress = prog;
-    }
-    await context.supabase.from("arena_stats").update(update).eq("user_id", context.userId);
+    }).eq("user_id", context.userId);
     return { rank_points: newPoints, rank: newRank, delta };
   });
