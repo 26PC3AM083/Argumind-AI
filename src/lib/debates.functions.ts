@@ -9,6 +9,8 @@ const CreateInput = z.object({
   category: z.string().min(1),
   difficulty: z.enum(["beginner", "intermediate", "advanced", "expert"]),
   personality: z.string().min(1),
+  mode: z.enum(["practice", "ranked", "tournament", "survival", "timed"]).optional(),
+  round: z.number().int().min(1).max(20).optional(),
 });
 
 export const createDebate = createServerFn({ method: "POST" })
@@ -23,6 +25,8 @@ export const createDebate = createServerFn({ method: "POST" })
         category: data.category,
         difficulty: data.difficulty,
         personality: data.personality,
+        mode: data.mode ?? "practice",
+        round: data.round ?? null,
       })
       .select("id")
       .single();
@@ -133,6 +137,8 @@ export const evaluateDebate = createServerFn({ method: "POST" })
     const overall = Math.round((output.logic.score + output.communication.score + output.accuracy.score) / 3);
     const xpEarned = Math.max(10, Math.round(overall / 2));
 
+    const won = overall >= 70;
+
     await context.supabase.from("debates").update({
       status: "completed",
       logic_score: output.logic.score,
@@ -140,6 +146,7 @@ export const evaluateDebate = createServerFn({ method: "POST" })
       accuracy_score: output.accuracy.score,
       overall_score: overall,
       evaluation: output,
+      won,
     }).eq("id", data.id);
 
     await context.supabase.from("practice_sessions").insert({
@@ -151,13 +158,61 @@ export const evaluateDebate = createServerFn({ method: "POST" })
       feedback: output,
     });
 
-    // Increment profile XP
-    const { data: prof } = await context.supabase.from("profiles").select("xp, level").eq("id", context.userId).single();
-    if (prof) {
-      const newXp = (prof.xp ?? 0) + xpEarned;
-      const newLevel = Math.max(1, Math.floor(newXp / 200) + 1);
-      await context.supabase.from("profiles").update({ xp: newXp, level: newLevel }).eq("id", context.userId);
+    // XP + streak via security-definer RPC (also updates profile + streaks)
+    await context.supabase.rpc("award_self_xp", {
+      _source: "debate",
+      _amount: xpEarned,
+      _meta: { id: data.id, overall, mode: debate.mode },
+    });
+
+    // Arena rank update if competitive
+    let rankDelta: { delta: number; rank: string; rank_points: number } | null = null;
+    if (debate.mode && debate.mode !== "practice") {
+      const { data: arena } = await context.supabase
+        .from("arena_stats").select("*").eq("user_id", context.userId).maybeSingle();
+      if (arena) {
+        const delta = won ? 25 : -10;
+        const newPoints = Math.max(0, arena.rank_points + delta);
+        const { rankFromPoints } = await import("@/lib/arena-constants");
+        const newRank = rankFromPoints(newPoints).id;
+        const survivalBest = debate.mode === "survival" && debate.round && won
+          ? Math.max(arena.survival_best ?? 0, debate.round) : arena.survival_best;
+        await context.supabase.from("arena_stats").update({
+          rank_points: newPoints,
+          current_rank: newRank,
+          wins: arena.wins + (won ? 1 : 0),
+          losses: arena.losses + (won ? 0 : 1),
+          survival_best: survivalBest,
+          updated_at: new Date().toISOString(),
+        }).eq("user_id", context.userId);
+        rankDelta = { delta, rank: newRank, rank_points: newPoints };
+      }
     }
 
-    return { overall, xpEarned, evaluation: output };
+    // Achievements
+    const unlocks: string[] = [];
+    const tryUnlock = async (code: string) => {
+      const { error: e } = await context.supabase.from("user_achievements")
+        .insert({ user_id: context.userId, code });
+      if (!e) unlocks.push(code);
+    };
+    const { count: completedCount } = await context.supabase
+      .from("debates").select("id", { count: "exact", head: true })
+      .eq("user_id", context.userId).eq("status", "completed");
+    if ((completedCount ?? 0) >= 1) await tryUnlock("first_debate");
+    if (overall >= 90) await tryUnlock("perfect_score");
+    if (output.logic.score >= 95) await tryUnlock("no_fallacies");
+    const { count: winsCount } = await context.supabase
+      .from("debates").select("id", { count: "exact", head: true })
+      .eq("user_id", context.userId).eq("won", true);
+    if ((winsCount ?? 0) >= 10) await tryUnlock("debate_winner_10");
+    if (rankDelta?.rank === "diamond") await tryUnlock("arena_diamond");
+    if (debate.mode === "survival" && debate.round && debate.round >= 5 && won) await tryUnlock("survival_5");
+    // Streak achievements (read updated streak)
+    const { data: streakRow } = await context.supabase
+      .from("streaks").select("current").eq("user_id", context.userId).maybeSingle();
+    if ((streakRow?.current ?? 0) >= 5) await tryUnlock("streak_5");
+    if ((streakRow?.current ?? 0) >= 30) await tryUnlock("streak_30");
+
+    return { overall, xpEarned, won, evaluation: output, rankDelta, unlocks };
   });

@@ -12,12 +12,22 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiInterviewChatRouteImport } from './routes/api/interview-chat'
 import { Route as ApiDebateChatRouteImport } from './routes/api/debate-chat'
+import { Route as AuthenticatedSpeechRouteImport } from './routes/_authenticated/speech'
+import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
+import { Route as AuthenticatedPathRouteImport } from './routes/_authenticated/path'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedChallengesRouteImport } from './routes/_authenticated/challenges'
+import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
+import { Route as AuthenticatedInterviewIndexRouteImport } from './routes/_authenticated/interview.index'
 import { Route as AuthenticatedDebateIndexRouteImport } from './routes/_authenticated/debate.index'
+import { Route as AuthenticatedArenaIndexRouteImport } from './routes/_authenticated/arena.index'
+import { Route as AuthenticatedInterviewInterviewIdRouteImport } from './routes/_authenticated/interview.$interviewId'
 import { Route as AuthenticatedDebateDebateIdRouteImport } from './routes/_authenticated/debate.$debateId'
+import { Route as AuthenticatedArenaModeRouteImport } from './routes/_authenticated/arena.$mode'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
@@ -33,10 +43,30 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiInterviewChatRoute = ApiInterviewChatRouteImport.update({
+  id: '/api/interview-chat',
+  path: '/api/interview-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDebateChatRoute = ApiDebateChatRouteImport.update({
   id: '/api/debate-chat',
   path: '/api/debate-chat',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedSpeechRoute = AuthenticatedSpeechRouteImport.update({
+  id: '/speech',
+  path: '/speech',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPathRoute = AuthenticatedPathRouteImport.update({
+  id: '/path',
+  path: '/path',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
@@ -53,10 +83,38 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedChallengesRoute = AuthenticatedChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAchievementsRoute =
+  AuthenticatedAchievementsRouteImport.update({
+    id: '/achievements',
+    path: '/achievements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedInterviewIndexRoute =
+  AuthenticatedInterviewIndexRouteImport.update({
+    id: '/interview/',
+    path: '/interview/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDebateIndexRoute =
   AuthenticatedDebateIndexRouteImport.update({
     id: '/debate/',
     path: '/debate/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedArenaIndexRoute = AuthenticatedArenaIndexRouteImport.update({
+  id: '/arena/',
+  path: '/arena/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedInterviewInterviewIdRoute =
+  AuthenticatedInterviewInterviewIdRouteImport.update({
+    id: '/interview/$interviewId',
+    path: '/interview/$interviewId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedDebateDebateIdRoute =
@@ -65,71 +123,136 @@ const AuthenticatedDebateDebateIdRoute =
     path: '/debate/$debateId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedArenaModeRoute = AuthenticatedArenaModeRouteImport.update({
+  id: '/arena/$mode',
+  path: '/arena/$mode',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/achievements': typeof AuthenticatedAchievementsRoute
+  '/challenges': typeof AuthenticatedChallengesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/path': typeof AuthenticatedPathRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
+  '/arena/$mode': typeof AuthenticatedArenaModeRoute
   '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/interview/$interviewId': typeof AuthenticatedInterviewInterviewIdRoute
+  '/arena/': typeof AuthenticatedArenaIndexRoute
   '/debate/': typeof AuthenticatedDebateIndexRoute
+  '/interview/': typeof AuthenticatedInterviewIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/achievements': typeof AuthenticatedAchievementsRoute
+  '/challenges': typeof AuthenticatedChallengesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/history': typeof AuthenticatedHistoryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/path': typeof AuthenticatedPathRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
+  '/arena/$mode': typeof AuthenticatedArenaModeRoute
   '/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/interview/$interviewId': typeof AuthenticatedInterviewInterviewIdRoute
+  '/arena': typeof AuthenticatedArenaIndexRoute
   '/debate': typeof AuthenticatedDebateIndexRoute
+  '/interview': typeof AuthenticatedInterviewIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
+  '/_authenticated/challenges': typeof AuthenticatedChallengesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/history': typeof AuthenticatedHistoryRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/path': typeof AuthenticatedPathRoute
+  '/_authenticated/progress': typeof AuthenticatedProgressRoute
+  '/_authenticated/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
+  '/api/interview-chat': typeof ApiInterviewChatRoute
+  '/_authenticated/arena/$mode': typeof AuthenticatedArenaModeRoute
   '/_authenticated/debate/$debateId': typeof AuthenticatedDebateDebateIdRoute
+  '/_authenticated/interview/$interviewId': typeof AuthenticatedInterviewInterviewIdRoute
+  '/_authenticated/arena/': typeof AuthenticatedArenaIndexRoute
   '/_authenticated/debate/': typeof AuthenticatedDebateIndexRoute
+  '/_authenticated/interview/': typeof AuthenticatedInterviewIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/achievements'
+    | '/challenges'
     | '/dashboard'
     | '/history'
     | '/onboarding'
+    | '/path'
+    | '/progress'
+    | '/speech'
     | '/api/debate-chat'
+    | '/api/interview-chat'
+    | '/arena/$mode'
     | '/debate/$debateId'
+    | '/interview/$interviewId'
+    | '/arena/'
     | '/debate/'
+    | '/interview/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/achievements'
+    | '/challenges'
     | '/dashboard'
     | '/history'
     | '/onboarding'
+    | '/path'
+    | '/progress'
+    | '/speech'
     | '/api/debate-chat'
+    | '/api/interview-chat'
+    | '/arena/$mode'
     | '/debate/$debateId'
+    | '/interview/$interviewId'
+    | '/arena'
     | '/debate'
+    | '/interview'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/achievements'
+    | '/_authenticated/challenges'
     | '/_authenticated/dashboard'
     | '/_authenticated/history'
     | '/_authenticated/onboarding'
+    | '/_authenticated/path'
+    | '/_authenticated/progress'
+    | '/_authenticated/speech'
     | '/api/debate-chat'
+    | '/api/interview-chat'
+    | '/_authenticated/arena/$mode'
     | '/_authenticated/debate/$debateId'
+    | '/_authenticated/interview/$interviewId'
+    | '/_authenticated/arena/'
     | '/_authenticated/debate/'
+    | '/_authenticated/interview/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -137,6 +260,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ApiDebateChatRoute: typeof ApiDebateChatRoute
+  ApiInterviewChatRoute: typeof ApiInterviewChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -162,12 +286,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/interview-chat': {
+      id: '/api/interview-chat'
+      path: '/api/interview-chat'
+      fullPath: '/api/interview-chat'
+      preLoaderRoute: typeof ApiInterviewChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/debate-chat': {
       id: '/api/debate-chat'
       path: '/api/debate-chat'
       fullPath: '/api/debate-chat'
       preLoaderRoute: typeof ApiDebateChatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/speech': {
+      id: '/_authenticated/speech'
+      path: '/speech'
+      fullPath: '/speech'
+      preLoaderRoute: typeof AuthenticatedSpeechRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/progress': {
+      id: '/_authenticated/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AuthenticatedProgressRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/path': {
+      id: '/_authenticated/path'
+      path: '/path'
+      fullPath: '/path'
+      preLoaderRoute: typeof AuthenticatedPathRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/onboarding': {
       id: '/_authenticated/onboarding'
@@ -190,11 +342,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/challenges': {
+      id: '/_authenticated/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof AuthenticatedChallengesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/achievements': {
+      id: '/_authenticated/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AuthenticatedAchievementsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/interview/': {
+      id: '/_authenticated/interview/'
+      path: '/interview'
+      fullPath: '/interview/'
+      preLoaderRoute: typeof AuthenticatedInterviewIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/debate/': {
       id: '/_authenticated/debate/'
       path: '/debate'
       fullPath: '/debate/'
       preLoaderRoute: typeof AuthenticatedDebateIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/arena/': {
+      id: '/_authenticated/arena/'
+      path: '/arena'
+      fullPath: '/arena/'
+      preLoaderRoute: typeof AuthenticatedArenaIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/interview/$interviewId': {
+      id: '/_authenticated/interview/$interviewId'
+      path: '/interview/$interviewId'
+      fullPath: '/interview/$interviewId'
+      preLoaderRoute: typeof AuthenticatedInterviewInterviewIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/debate/$debateId': {
@@ -204,23 +391,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDebateDebateIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/arena/$mode': {
+      id: '/_authenticated/arena/$mode'
+      path: '/arena/$mode'
+      fullPath: '/arena/$mode'
+      preLoaderRoute: typeof AuthenticatedArenaModeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
+  AuthenticatedChallengesRoute: typeof AuthenticatedChallengesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedPathRoute: typeof AuthenticatedPathRoute
+  AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
+  AuthenticatedSpeechRoute: typeof AuthenticatedSpeechRoute
+  AuthenticatedArenaModeRoute: typeof AuthenticatedArenaModeRoute
   AuthenticatedDebateDebateIdRoute: typeof AuthenticatedDebateDebateIdRoute
+  AuthenticatedInterviewInterviewIdRoute: typeof AuthenticatedInterviewInterviewIdRoute
+  AuthenticatedArenaIndexRoute: typeof AuthenticatedArenaIndexRoute
   AuthenticatedDebateIndexRoute: typeof AuthenticatedDebateIndexRoute
+  AuthenticatedInterviewIndexRoute: typeof AuthenticatedInterviewIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
+  AuthenticatedChallengesRoute: AuthenticatedChallengesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedPathRoute: AuthenticatedPathRoute,
+  AuthenticatedProgressRoute: AuthenticatedProgressRoute,
+  AuthenticatedSpeechRoute: AuthenticatedSpeechRoute,
+  AuthenticatedArenaModeRoute: AuthenticatedArenaModeRoute,
   AuthenticatedDebateDebateIdRoute: AuthenticatedDebateDebateIdRoute,
+  AuthenticatedInterviewInterviewIdRoute:
+    AuthenticatedInterviewInterviewIdRoute,
+  AuthenticatedArenaIndexRoute: AuthenticatedArenaIndexRoute,
   AuthenticatedDebateIndexRoute: AuthenticatedDebateIndexRoute,
+  AuthenticatedInterviewIndexRoute: AuthenticatedInterviewIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -231,17 +444,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ApiDebateChatRoute: ApiDebateChatRoute,
+  ApiInterviewChatRoute: ApiInterviewChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
