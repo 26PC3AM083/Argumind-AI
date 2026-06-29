@@ -14,6 +14,99 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          code: string
+          created_at: string
+          criteria: Json
+          description: string
+          icon: string
+          title: string
+          xp_reward: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          criteria?: Json
+          description: string
+          icon?: string
+          title: string
+          xp_reward?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          criteria?: Json
+          description?: string
+          icon?: string
+          title?: string
+          xp_reward?: number
+        }
+        Relationships: []
+      }
+      arena_stats: {
+        Row: {
+          current_rank: string
+          losses: number
+          rank_points: number
+          survival_best: number
+          tournament_progress: Json
+          updated_at: string
+          user_id: string
+          wins: number
+        }
+        Insert: {
+          current_rank?: string
+          losses?: number
+          rank_points?: number
+          survival_best?: number
+          tournament_progress?: Json
+          updated_at?: string
+          user_id: string
+          wins?: number
+        }
+        Update: {
+          current_rank?: string
+          losses?: number
+          rank_points?: number
+          survival_best?: number
+          tournament_progress?: Json
+          updated_at?: string
+          user_id?: string
+          wins?: number
+        }
+        Relationships: []
+      }
+      daily_challenges: {
+        Row: {
+          category: string
+          created_at: string
+          date: string
+          id: string
+          prompt: string
+          topic: string
+          xp_bonus: number
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          date: string
+          id?: string
+          prompt: string
+          topic: string
+          xp_bonus?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          date?: string
+          id?: string
+          prompt?: string
+          topic?: string
+          xp_bonus?: number
+        }
+        Relationships: []
+      }
       debate_messages: {
         Row: {
           content: string
@@ -59,12 +152,15 @@ export type Database = {
           evaluation: Json | null
           id: string
           logic_score: number | null
+          mode: string
           overall_score: number | null
           personality: string
+          round: number | null
           status: string
           topic: string
           updated_at: string
           user_id: string
+          won: boolean | null
         }
         Insert: {
           accuracy_score?: number | null
@@ -75,12 +171,15 @@ export type Database = {
           evaluation?: Json | null
           id?: string
           logic_score?: number | null
+          mode?: string
           overall_score?: number | null
           personality: string
+          round?: number | null
           status?: string
           topic: string
           updated_at?: string
           user_id: string
+          won?: boolean | null
         }
         Update: {
           accuracy_score?: number | null
@@ -91,12 +190,81 @@ export type Database = {
           evaluation?: Json | null
           id?: string
           logic_score?: number | null
+          mode?: string
           overall_score?: number | null
           personality?: string
+          round?: number | null
           status?: string
           topic?: string
           updated_at?: string
           user_id?: string
+          won?: boolean | null
+        }
+        Relationships: []
+      }
+      interview_sessions: {
+        Row: {
+          created_at: string
+          feedback: Json | null
+          id: string
+          mode: string
+          overall_score: number | null
+          role_target: string | null
+          scores: Json | null
+          status: string
+          transcript: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feedback?: Json | null
+          id?: string
+          mode: string
+          overall_score?: number | null
+          role_target?: string | null
+          scores?: Json | null
+          status?: string
+          transcript?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feedback?: Json | null
+          id?: string
+          mode?: string
+          overall_score?: number | null
+          role_target?: string | null
+          scores?: Json | null
+          status?: string
+          transcript?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      learning_paths: {
+        Row: {
+          current_week: number
+          generated_at: string
+          updated_at: string
+          user_id: string
+          week_plan: Json
+        }
+        Insert: {
+          current_week?: number
+          generated_at?: string
+          updated_at?: string
+          user_id: string
+          week_plan: Json
+        }
+        Update: {
+          current_week?: number
+          generated_at?: string
+          updated_at?: string
+          user_id?: string
+          week_plan?: Json
         }
         Relationships: []
       }
@@ -169,6 +337,130 @@ export type Database = {
         }
         Relationships: []
       }
+      speech_sessions: {
+        Row: {
+          created_at: string
+          feedback: Json | null
+          id: string
+          improved_speech: string | null
+          overall_score: number | null
+          scenario: string
+          scores: Json | null
+          transcript: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feedback?: Json | null
+          id?: string
+          improved_speech?: string | null
+          overall_score?: number | null
+          scenario: string
+          scores?: Json | null
+          transcript: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feedback?: Json | null
+          id?: string
+          improved_speech?: string | null
+          overall_score?: number | null
+          scenario?: string
+          scores?: Json | null
+          transcript?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      streaks: {
+        Row: {
+          current: number
+          last_active_date: string | null
+          longest: number
+          shields: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          current?: number
+          last_active_date?: string | null
+          longest?: number
+          shields?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current?: number
+          last_active_date?: string | null
+          longest?: number
+          shields?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_achievements: {
+        Row: {
+          code: string
+          id: string
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          code: string
+          id?: string
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          id?: string
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_achievements_code_fkey"
+            columns: ["code"]
+            isOneToOne: false
+            referencedRelation: "achievements"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      user_daily_challenges: {
+        Row: {
+          challenge_id: string
+          completed_at: string
+          id: string
+          score: number | null
+          user_id: string
+        }
+        Insert: {
+          challenge_id: string
+          completed_at?: string
+          id?: string
+          score?: number | null
+          user_id: string
+        }
+        Update: {
+          challenge_id?: string
+          completed_at?: string
+          id?: string
+          score?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_daily_challenges_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "daily_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_preferences: {
         Row: {
           confidence_level: string | null
@@ -196,12 +488,51 @@ export type Database = {
         }
         Relationships: []
       }
+      xp_events: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          meta: Json
+          source: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          meta?: Json
+          source: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          meta?: Json
+          source?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      award_xp: {
+        Args: {
+          _amount: number
+          _meta?: Json
+          _source: string
+          _user_id: string
+        }
+        Returns: {
+          new_level: number
+          new_xp: number
+          streak_current: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
