@@ -15,6 +15,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiInterviewChatRouteImport } from './routes/api/interview-chat'
 import { Route as ApiDebateChatRouteImport } from './routes/api/debate-chat'
 import { Route as AuthenticatedSpeechRouteImport } from './routes/_authenticated/speech'
+import { Route as AuthenticatedResumeRouteImport } from './routes/_authenticated/resume'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedPathRouteImport } from './routes/_authenticated/path'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
@@ -57,6 +58,11 @@ const ApiDebateChatRoute = ApiDebateChatRouteImport.update({
 const AuthenticatedSpeechRoute = AuthenticatedSpeechRouteImport.update({
   id: '/speech',
   path: '/speech',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedResumeRoute = AuthenticatedResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/path': typeof AuthenticatedPathRoute
   '/progress': typeof AuthenticatedProgressRoute
+  '/resume': typeof AuthenticatedResumeRoute
   '/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
   '/api/interview-chat': typeof ApiInterviewChatRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/path': typeof AuthenticatedPathRoute
   '/progress': typeof AuthenticatedProgressRoute
+  '/resume': typeof AuthenticatedResumeRoute
   '/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
   '/api/interview-chat': typeof ApiInterviewChatRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/path': typeof AuthenticatedPathRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
+  '/_authenticated/resume': typeof AuthenticatedResumeRoute
   '/_authenticated/speech': typeof AuthenticatedSpeechRoute
   '/api/debate-chat': typeof ApiDebateChatRoute
   '/api/interview-chat': typeof ApiInterviewChatRoute
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/path'
     | '/progress'
+    | '/resume'
     | '/speech'
     | '/api/debate-chat'
     | '/api/interview-chat'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/path'
     | '/progress'
+    | '/resume'
     | '/speech'
     | '/api/debate-chat'
     | '/api/interview-chat'
@@ -257,6 +268,7 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/path'
     | '/_authenticated/progress'
+    | '/_authenticated/resume'
     | '/_authenticated/speech'
     | '/api/debate-chat'
     | '/api/interview-chat'
@@ -318,6 +330,13 @@ declare module '@tanstack/react-router' {
       path: '/speech'
       fullPath: '/speech'
       preLoaderRoute: typeof AuthenticatedSpeechRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/resume': {
+      id: '/_authenticated/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof AuthenticatedResumeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/progress': {
@@ -430,6 +449,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedPathRoute: typeof AuthenticatedPathRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
+  AuthenticatedResumeRoute: typeof AuthenticatedResumeRoute
   AuthenticatedSpeechRoute: typeof AuthenticatedSpeechRoute
   AuthenticatedArenaModeRoute: typeof AuthenticatedArenaModeRoute
   AuthenticatedDebateDebateIdRoute: typeof AuthenticatedDebateDebateIdRoute
@@ -448,6 +468,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedPathRoute: AuthenticatedPathRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
+  AuthenticatedResumeRoute: AuthenticatedResumeRoute,
   AuthenticatedSpeechRoute: AuthenticatedSpeechRoute,
   AuthenticatedArenaModeRoute: AuthenticatedArenaModeRoute,
   AuthenticatedDebateDebateIdRoute: AuthenticatedDebateDebateIdRoute,
