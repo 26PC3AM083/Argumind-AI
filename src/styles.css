@@ -179,6 +179,28 @@
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@utility shimmer {
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--primary) 6%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 18%, transparent) 50%,
+    color-mix(in oklab, var(--primary) 6%, transparent) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@utility lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+@utility lift-hover {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+
 @layer base {
   * {
     border-color: var(--color-border);
