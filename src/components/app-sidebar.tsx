@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   Brain, Home, MessageSquare, Swords, Briefcase, Mic, Flame, Trophy,
-  TrendingUp, Map, History, LogOut,
+  TrendingUp, Map, History, LogOut, Award, FileText, ShieldCheck, Presentation, Sparkles,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -17,7 +17,12 @@ const items = [
   { to: "/achievements", label: "Achievements", icon: Trophy },
   { to: "/progress", label: "Progress", icon: TrendingUp },
   { to: "/path", label: "Learning Path", icon: Map },
+  { to: "/certificates", label: "Certificates", icon: Award },
+  { to: "/resume", label: "AI Resume", icon: FileText },
+  { to: "/summary", label: "Achievements Hub", icon: Sparkles },
   { to: "/history", label: "History", icon: History },
+  { to: "/demo", label: "Demo Mode", icon: Presentation },
+  { to: "/admin", label: "Admin", icon: ShieldCheck },
 ] as const;
 
 export function AppSidebar() {
