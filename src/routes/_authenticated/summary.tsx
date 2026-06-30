@@ -35,7 +35,7 @@ function SummaryPage() {
       const [{ data: profile }, { data: debates }, { data: streak }] = await Promise.all([
         supabase.from("profiles").select("display_name, xp, level").eq("id", user.id).maybeSingle(),
         supabase.from("debates").select("created_at, overall_score, logic_score, communication_score, accuracy_score").eq("user_id", user.id).eq("status", "completed").order("created_at", { ascending: true }),
-        supabase.from("streaks").select("current_streak").eq("user_id", user.id).maybeSingle(),
+        supabase.from("streaks").select("current").eq("user_id", user.id).maybeSingle(),
       ]);
       const arr = debates ?? [];
       const avg = (k: "logic_score" | "communication_score" | "accuracy_score") =>
