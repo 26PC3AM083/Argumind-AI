@@ -36,7 +36,7 @@ function CertificatesPage() {
         supabase.from("profiles").select("display_name, xp, level").eq("id", user.id).maybeSingle(),
         supabase.from("debates").select("overall_score, status, logic_score").eq("user_id", user.id).eq("status", "completed"),
         supabase.from("interview_sessions").select("overall_score, status").eq("user_id", user.id).eq("status", "completed"),
-        supabase.from("speech_sessions").select("overall_score, status").eq("user_id", user.id).eq("status", "completed"),
+        supabase.from("speech_sessions").select("overall_score").eq("user_id", user.id),
       ]);
       const display = profile?.display_name ?? user.email?.split("@")[0] ?? "Speaker";
       const debatesArr = debates ?? [];
