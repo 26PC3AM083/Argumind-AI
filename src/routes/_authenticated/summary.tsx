@@ -49,7 +49,7 @@ function SummaryPage() {
         name: profile?.display_name ?? user.email?.split("@")[0] ?? "Speaker",
         xp: profile?.xp ?? 0,
         level: profile?.level ?? 1,
-        streak: streak?.current_streak ?? 0,
+        streak: streak?.current ?? 0,
         debates: arr.map((d, i) => ({ date: `#${i + 1}`, score: d.overall_score ?? 0 })),
         dna: [
           { skill: "Logic", value: avg("logic_score") },
@@ -91,7 +91,7 @@ function SummaryPage() {
           <h3 className="font-display text-lg font-bold">Skill Growth</h3>
           <div className="mt-4 h-64">
             {data.debates.length === 0 ? (
-              <EmptyState icon={TrendingUp} title="No debates yet" description="Run a debate to start your growth curve." cta={{ label: "Start a debate", to: "/debate" }} />
+              <EmptyState icon={TrendingUp} title="No debates yet" message="Run a debate to start your growth curve." ctaLabel="Start a debate" ctaTo="/debate" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.debates}>
