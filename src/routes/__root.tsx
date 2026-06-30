@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "AI-powered platform to master debate, communication, public speaking, interviews, and critical thinking.",
       },
-      { property: "og:title", content: "ArguMind AI" },
+      { property: "og:title", content: "ArguMind AI — Train Your Mind. Master Every Argument." },
       {
         property: "og:description",
         content:
@@ -89,6 +89,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ArguMind AI — Train Your Mind. Master Every Argument." },
+      { name: "description", content: "Become a sharper communicator, think critically, win debates, crack interviews, and improve public speaking — all with AI" },
+      { property: "og:description", content: "Become a sharper communicator, think critically, win debates, crack interviews, and improve public speaking — all with AI" },
+      { name: "twitter:description", content: "Become a sharper communicator, think critically, win debates, crack interviews, and improve public speaking — all with AI" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CqDqvrlDoTWLGYXYTTzbEfHBQg33/social-images/social-1782782882097-file_00000000085471fabbf02a60c7cd784e.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CqDqvrlDoTWLGYXYTTzbEfHBQg33/social-images/social-1782782882097-file_00000000085471fabbf02a60c7cd784e.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
