@@ -74,13 +74,14 @@ function DebatePage() {
   const [evaluating, setEvaluating] = useState(false);
   const [showResults, setShowResults] = useState(false);
 
-  if (isLoading || !data) {
+  if (isLoading || !data || !token) {
     return (
       <div className="grid min-h-screen place-items-center gradient-hero">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
       </div>
     );
   }
+
 
   const { debate } = data;
   const personality = PERSONALITIES.find((p) => p.id === debate.personality);
@@ -207,9 +208,10 @@ function DebatePage() {
               className="min-h-[44px] flex-1 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
               disabled={busy}
             />
-            <Button onClick={handleSend} disabled={busy || !input.trim()} size="icon" className="h-10 w-10 shrink-0 rounded-xl gradient-primary text-primary-foreground shadow-glow">
+            <Button type="button" onClick={handleSend} disabled={busy || !input.trim()} size="icon" className="h-10 w-10 shrink-0 rounded-xl gradient-primary text-primary-foreground shadow-glow">
               <Send className="h-4 w-4" />
             </Button>
+
           </div>
           <p className="mt-2 text-center text-[10px] text-muted-foreground">Press Enter to send · Shift+Enter for new line</p>
         </div>
