@@ -129,7 +129,7 @@ function DebatePage() {
               <span>{difficulty?.label}</span>
             </div>
           </div>
-          <Button onClick={handleEvaluate} disabled={evaluating || messages.length < 2} size="sm" className="rounded-full gradient-primary text-primary-foreground shadow-glow">
+          <Button type="button" onClick={handleEvaluate} disabled={evaluating || messages.length < 2} size="sm" className="rounded-full gradient-primary text-primary-foreground shadow-glow">
             {evaluating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Flag className="h-4 w-4" />} End
           </Button>
         </div>
@@ -169,11 +169,11 @@ function DebatePage() {
                           <ReactMarkdown>{text}</ReactMarkdown>
                         </div>
                         <div className="mt-1 flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-                          <button onClick={() => { navigator.clipboard.writeText(text); toast.success("Copied"); }} className="rounded-md p-1 text-muted-foreground hover:bg-accent">
+                          <button type="button" onClick={() => { navigator.clipboard.writeText(text); toast.success("Copied"); }} className="rounded-md p-1 text-muted-foreground hover:bg-accent">
                             <Copy className="h-3.5 w-3.5" />
                           </button>
                           {i === messages.length - 1 && (
-                            <button onClick={() => regenerate()} className="rounded-md p-1 text-muted-foreground hover:bg-accent">
+                            <button type="button" onClick={() => regenerate()} className="rounded-md p-1 text-muted-foreground hover:bg-accent">
                               <RefreshCw className="h-3.5 w-3.5" />
                             </button>
                           )}
