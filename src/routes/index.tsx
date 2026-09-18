@@ -105,7 +105,7 @@ function Hero() {
               size="lg"
               className="rounded-full gradient-primary px-7 text-base text-primary-foreground shadow-glow hover:opacity-95"
             >
-              <Link to="/auth">
+              <Link to="/dashboard">
                 Start Free <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
@@ -441,8 +441,8 @@ function CTA() {
             size="lg"
             className="rounded-full bg-white px-7 text-base text-primary hover:bg-white/95"
           >
-            <Link to="/auth">
-              Start Free <ArrowRight className="ml-1 h-4 w-4" />
+            <Link to="/dashboard">
+                Start Free <ArrowRight className="ml-1 h-4 w-4" />
             </Link>
           </Button>
           <div className="flex items-center gap-2 text-sm opacity-90">
@@ -493,7 +493,7 @@ function Footer() {
             Free forever. Upgrade when you're ready.
           </p>
           <Button asChild className="mt-3 rounded-full gradient-primary text-primary-foreground shadow-glow">
-            <Link to="/auth">Create account</Link>
+            <Link to="/dashboard">Start now</Link>
           </Button>
         </div>
       </div>

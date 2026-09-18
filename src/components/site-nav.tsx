@@ -22,10 +22,10 @@ export function SiteNav() {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost" className="hidden rounded-full sm:inline-flex">
-            <Link to="/auth">Login</Link>
+            <Link to="/dashboard">Open app</Link>
           </Button>
           <Button asChild className="rounded-full gradient-primary text-primary-foreground shadow-glow hover:opacity-95">
-            <Link to="/auth">Get Started</Link>
+            <Link to="/dashboard">Get Started</Link>
           </Button>
         </div>
       </div>
