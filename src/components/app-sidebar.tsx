@@ -1,11 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   Brain, Home, MessageSquare, Swords, Briefcase, Mic, Flame, Trophy,
-  TrendingUp, Map, History, LogOut, Award, FileText, ShieldCheck, Presentation, Sparkles,
+  TrendingUp, Map, History, Award, FileText, ShieldCheck, Presentation, Sparkles,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
-import { useNavigate } from "@tanstack/react-router";
 
 const items = [
   { to: "/dashboard", label: "Dashboard", icon: Home },

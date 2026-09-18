@@ -16,7 +16,6 @@ import {
   Brain,
   ArrowRight,
   Play,
-  LogOut,
   Quote,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -334,7 +333,7 @@ const navItems = [
   { to: "/dashboard", label: "Settings", icon: Settings },
 ];
 
-function Sidebar({ onSignOut }: { onSignOut: () => void }) {
+function Sidebar() {
   return (
     <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col lg:flex">
       <div className="glass-strong flex h-full flex-col rounded-3xl p-4 shadow-soft">
