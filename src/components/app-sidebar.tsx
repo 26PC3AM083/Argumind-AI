@@ -27,12 +27,6 @@ const items = [
 
 export function AppSidebar() {
   const loc = useLocation();
-  const navigate = useNavigate();
-  async function signOut() {
-    await supabase.auth.signOut();
-    toast.success("Signed out");
-    navigate({ to: "/" });
-  }
   return (
     <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col lg:flex">
       <div className="glass-strong flex h-full flex-col rounded-3xl p-4 shadow-soft">
@@ -63,12 +57,6 @@ export function AppSidebar() {
             );
           })}
         </nav>
-        <button
-          onClick={signOut}
-          className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-        >
-          <LogOut className="h-4 w-4" /> Sign out
-        </button>
       </div>
     </aside>
   );
