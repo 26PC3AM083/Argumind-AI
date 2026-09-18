@@ -33,7 +33,7 @@ function AuthPage() {
     setLoading(true);
     try {
       if (tab === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -42,12 +42,24 @@ function AuthPage() {
           },
         });
         if (error) throw error;
+        if (!data.session) {
+          const { error: signInErr } = await supabase.auth.signInWithPassword({
+            email,
+            password,
+          });
+          if (signInErr) {
+            toast.info("Account created. Please sign in to continue.");
+            setTab("signin");
+            return;
+          }
+        }
         toast.success("Account created — welcome!");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Welcome back");
       }
+
       navigate({ to: "/onboarding" as never });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Authentication failed");
