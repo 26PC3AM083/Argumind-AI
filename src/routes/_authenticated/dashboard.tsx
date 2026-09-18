@@ -16,7 +16,6 @@ import {
   Brain,
   ArrowRight,
   Play,
-  LogOut,
   Quote,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -82,11 +81,6 @@ function Dashboard() {
     return () => { cancelled = true; };
   }, [user.id, navigate]);
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    toast.success("Signed out");
-    navigate({ to: "/" });
-  }
 
   const name = profile?.display_name ?? user.email?.split("@")[0] ?? "there";
   const xp = profile?.xp ?? 0;
@@ -98,7 +92,7 @@ function Dashboard() {
   return (
     <div className="min-h-screen gradient-mesh">
       <div className="mx-auto flex max-w-[1400px] gap-6 p-4 md:p-6">
-        <Sidebar onSignOut={signOut} />
+        <Sidebar />
 
         <main className="min-w-0 flex-1 space-y-6">
           {/* Welcome */}
@@ -339,7 +333,7 @@ const navItems = [
   { to: "/dashboard", label: "Settings", icon: Settings },
 ];
 
-function Sidebar({ onSignOut }: { onSignOut: () => void }) {
+function Sidebar() {
   return (
     <aside className="sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col lg:flex">
       <div className="glass-strong flex h-full flex-col rounded-3xl p-4 shadow-soft">
@@ -368,12 +362,6 @@ function Sidebar({ onSignOut }: { onSignOut: () => void }) {
           ))}
         </nav>
 
-        <button
-          onClick={onSignOut}
-          className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-        >
-          <LogOut className="h-4 w-4" /> Sign out
-        </button>
       </div>
     </aside>
   );
