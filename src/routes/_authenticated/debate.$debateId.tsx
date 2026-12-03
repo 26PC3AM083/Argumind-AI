@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useQuery } from "@tanstack/react-query";
@@ -41,13 +41,21 @@ function DebatePage() {
     parts: [{ type: "text", text: m.content }],
   }));
 
-  const transport = token
-    ? new DefaultChatTransport({
-        api: "/api/debate-chat",
-        headers: { Authorization: `Bearer ${token}` },
-        body: { debateId },
-      })
-    : undefined;
+  const transport = useMemo(
+    () => new DefaultChatTransport({
+      api: "/api/debate-chat",
+      body: { debateId },
+      fetch: async (input, init) => {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData.session?.access_token;
+        if (!accessToken) throw new Error("Your session is still starting. Please try again.");
+        const headers = new Headers(init?.headers);
+        headers.set("Authorization", `Bearer ${accessToken}`);
+        return fetch(input, { ...init, headers });
+      },
+    }),
+    [debateId],
+  );
 
   const { messages, sendMessage, status, regenerate, setMessages } = useChat({
     id: debateId,
