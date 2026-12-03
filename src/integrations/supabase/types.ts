@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -18,16 +18,17 @@ export type Database = {
         Row: {
           code: string
           created_at: string
-          criteria: Json
+          criteria: NonNullable<Json>
           description: string
           icon: string
           title: string
           xp_reward: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
-          criteria?: Json
+          criteria?: NonNullable<Json>
           description: string
           icon?: string
           title: string
@@ -36,7 +37,7 @@ export type Database = {
         Update: {
           code?: string
           created_at?: string
-          criteria?: Json
+          criteria?: NonNullable<Json>
           description?: string
           icon?: string
           title?: string
@@ -50,17 +51,18 @@ export type Database = {
           losses: number
           rank_points: number
           survival_best: number
-          tournament_progress: Json
+          tournament_progress: NonNullable<Json>
           updated_at: string
           user_id: string
           wins: number
         }
+        ComputedFields: never
         Insert: {
           current_rank?: string
           losses?: number
           rank_points?: number
           survival_best?: number
-          tournament_progress?: Json
+          tournament_progress?: NonNullable<Json>
           updated_at?: string
           user_id: string
           wins?: number
@@ -70,7 +72,7 @@ export type Database = {
           losses?: number
           rank_points?: number
           survival_best?: number
-          tournament_progress?: Json
+          tournament_progress?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           wins?: number
@@ -87,6 +89,7 @@ export type Database = {
           topic: string
           xp_bonus: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -116,6 +119,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -162,6 +166,7 @@ export type Database = {
           user_id: string
           won: boolean | null
         }
+        ComputedFields: never
         Insert: {
           accuracy_score?: number | null
           category: string
@@ -212,10 +217,11 @@ export type Database = {
           role_target: string | null
           scores: Json | null
           status: string
-          transcript: Json
+          transcript: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback?: Json | null
@@ -225,7 +231,7 @@ export type Database = {
           role_target?: string | null
           scores?: Json | null
           status?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -238,7 +244,7 @@ export type Database = {
           role_target?: string | null
           scores?: Json | null
           status?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -250,21 +256,22 @@ export type Database = {
           generated_at: string
           updated_at: string
           user_id: string
-          week_plan: Json
+          week_plan: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           current_week?: number
           generated_at?: string
           updated_at?: string
           user_id: string
-          week_plan: Json
+          week_plan: NonNullable<Json>
         }
         Update: {
           current_week?: number
           generated_at?: string
           updated_at?: string
           user_id?: string
-          week_plan?: Json
+          week_plan?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -280,6 +287,7 @@ export type Database = {
           user_id: string
           xp_earned: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_seconds?: number | null
@@ -315,6 +323,7 @@ export type Database = {
           updated_at: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -349,6 +358,7 @@ export type Database = {
           transcript: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           feedback?: Json | null
@@ -382,6 +392,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           current?: number
           last_active_date?: string | null
@@ -407,6 +418,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           id?: string
@@ -437,6 +449,7 @@ export type Database = {
           score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           challenge_id: string
           completed_at?: string
@@ -470,6 +483,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confidence_level?: string | null
           created_at?: string
@@ -493,15 +507,16 @@ export type Database = {
           amount: number
           created_at: string
           id: string
-          meta: Json
+          meta: NonNullable<Json>
           source: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           source: string
           user_id: string
         }
@@ -509,7 +524,7 @@ export type Database = {
           amount?: number
           created_at?: string
           id?: string
-          meta?: Json
+          meta?: NonNullable<Json>
           source?: string
           user_id?: string
         }
